@@ -1,0 +1,6 @@
+# Ignore downloaded model files (they're large ~600MB)
+*.whl
+
+# Keep this folder in git
+!.gitignore
+

@@ -1,0 +1,12 @@
+{
+  "knowledge_base": [
+    "Analyze email content and metadata to identify intent, urgency, and category.",
+    "Summarize long emails into concise overviews.",
+    "Detect and extract important entities such as names, organizations, dates, and contact info.",
+    "Classify emails into predefined categories like Support, Sales, HR, Technical, or Spam.",
+    "Identify action items or requests within the email body.",
+    "Prioritize emails based on sender importance or content urgency."
+  ]
+}
+
+

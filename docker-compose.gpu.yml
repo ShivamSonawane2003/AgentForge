@@ -1,0 +1,28 @@
+# docker-compose.gpu.yml
+# GPU/CUDA overrides for bot-builder-service
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.gpu.yml up
+
+version: '3.8'
+
+services:
+  # ===========================================
+  # Bot Builder Service - GPU/CUDA Version
+  # ===========================================
+  
+  bot-builder-service:
+    build:
+      context: ./AF_service
+      dockerfile: Dockerfile.gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+

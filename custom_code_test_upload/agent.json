@@ -1,0 +1,19 @@
+{
+  "agent_name": "My Custom Test Agent",
+  "agent_description": "A simple custom-code agent for testing the upload/import/execute flow end to end.",
+  "agent_role": "You are a helpful test assistant.",
+  "llm": {
+    "provider": "openai",
+    "model": "gpt-4-turbo",
+    "temperature": 0.5
+  },
+  "tools": [
+    {
+      "tool_name": "system",
+      "action_tools": ["get_datetime"]
+    }
+  ],
+  "category": "General",
+  "minimum_plan_level": 1
+}
+

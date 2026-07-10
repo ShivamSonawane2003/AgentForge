@@ -1,0 +1,1213 @@
+{
+        "Gmaps": [
+            {
+                "category": "Gmaps",
+                "action": "commute_time",
+                "description": "Get commute time between two locations, optionally for a future date.",
+                "parameters": [
+                    {
+                        "name": "start",
+                        "title": "Start",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "destination",
+                        "title": "Destination",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "future_date",
+                        "title": "Future Date",
+                        "type": "string",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gmaps",
+                "action": "nearby_facilities",
+                "description": "Find nearby facilities of a given type around a location.",
+                "parameters": [
+                    {
+                        "name": "location",
+                        "title": "Location",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "facility_type",
+                        "title": "Facility Type",
+                        "type": "string",
+                        "default": "restaurant",
+                        "required": false
+                    },
+                    {
+                        "name": "radius",
+                        "title": "Radius",
+                        "type": "integer",
+                        "default": 2000,
+                        "required": false
+                    }
+                ]
+            }
+        ],
+        "HubSpot": [
+            {
+                "category": "HubSpot",
+                "action": "create_contact",
+                "description": "Create a new contact in HubSpot.",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "title": "Email",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "firstname",
+                        "title": "Firstname",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "lastname",
+                        "title": "Lastname",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "phone",
+                        "title": "Phone",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "company",
+                        "title": "Company",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "get_contact_by_email",
+                "description": "Get a HubSpot contact by email address.",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "title": "Email",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "update_contact",
+                "description": "Update an existing HubSpot contact by ID.",
+                "parameters": [
+                    {
+                        "name": "contact_id",
+                        "title": "Contact Id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "email",
+                        "title": "Email",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "firstname",
+                        "title": "Firstname",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "lastname",
+                        "title": "Lastname",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "phone",
+                        "title": "Phone",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "company",
+                        "title": "Company",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "create_company",
+                "description": "Create a new company in HubSpot.",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "title": "Name",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "domain",
+                        "title": "Domain",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "phone",
+                        "title": "Phone",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "city",
+                        "title": "City",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "state",
+                        "title": "State",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "country",
+                        "title": "Country",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "get_company_by_domain",
+                "description": "Get a HubSpot company by its domain.",
+                "parameters": [
+                    {
+                        "name": "domain",
+                        "title": "Domain",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "create_deal",
+                "description": "Create a new deal in HubSpot.",
+                "parameters": [
+                    {
+                        "name": "dealname",
+                        "title": "Dealname",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "amount",
+                        "title": "Amount",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "dealstage",
+                        "title": "Dealstage",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "closedate",
+                        "title": "Closedate",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "pipeline",
+                        "title": "Pipeline",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "get_deal",
+                "description": "Get a HubSpot deal by its ID.",
+                "parameters": [
+                    {
+                        "name": "deal_id",
+                        "title": "Deal Id",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "update_deal",
+                "description": "Update an existing HubSpot deal by ID.",
+                "parameters": [
+                    {
+                        "name": "deal_id",
+                        "title": "Deal Id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "dealname",
+                        "title": "Dealname",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "amount",
+                        "title": "Amount",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "dealstage",
+                        "title": "Dealstage",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "closedate",
+                        "title": "Closedate",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "pipeline",
+                        "title": "Pipeline",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "create_note",
+                "description": "Create a new note in HubSpot, optionally associated with an object.",
+                "parameters": [
+                    {
+                        "name": "hs_note_body",
+                        "title": "Hs Note Body",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "object_type",
+                        "title": "Object Type",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "object_id",
+                        "title": "Object Id",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "create_task",
+                "description": "Create a new task in HubSpot, optionally associated with an object.",
+                "parameters": [
+                    {
+                        "name": "hs_task_subject",
+                        "title": "Hs Task Subject",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "hs_task_body",
+                        "title": "Hs Task Body",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "hs_task_status",
+                        "title": "Hs Task Status",
+                        "type": "string or null",
+                        "default": "NOT_STARTED",
+                        "required": false
+                    },
+                    {
+                        "name": "object_type",
+                        "title": "Object Type",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "object_id",
+                        "title": "Object Id",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "list_engagements",
+                "description": "List engagements (notes, tasks, emails, calls, meetings) for a given object type and ID.",
+                "parameters": [
+                    {
+                        "name": "object_type",
+                        "title": "Object Type",
+                        "type": "string",
+                        "default": "contacts",
+                        "required": false
+                    },
+                    {
+                        "name": "object_id",
+                        "title": "Object Id",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "limit",
+                        "title": "Limit",
+                        "type": "integer",
+                        "default": 10,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "search_hubspot_contact",
+                "description": "Search for a HubSpot contact by email address.",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "title": "Email",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "list_hubspot_contacts",
+                "description": "List HubSpot contacts with pagination support.",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "title": "Limit",
+                        "type": "integer",
+                        "default": 10,
+                        "required": false
+                    },
+                    {
+                        "name": "after",
+                        "title": "After",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "HubSpot",
+                "action": "delete_hubspot_contact",
+                "description": "Delete a HubSpot contact by ID.",
+                "parameters": [
+                    {
+                        "name": "contact_id",
+                        "title": "Contact Id",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            }
+        ],
+        "Gmail": [
+            {
+                "category": "Gmail",
+                "action": "send_gmail",
+                "description": "Send an email via Gmail.",
+                "parameters": [
+                    {
+                        "name": "to",
+                        "title": "To",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "subject",
+                        "title": "Subject",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "body",
+                        "title": "Body",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "html",
+                        "title": "Html",
+                        "type": "boolean",
+                        "default": false,
+                        "required": false
+                    },
+                    {
+                        "name": "attachments",
+                        "title": "Attachments",
+                        "type": "array or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "cc",
+                        "title": "Cc",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "bcc",
+                        "title": "Bcc",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "draft_gmail",
+                "description": "Create a draft email in Gmail.",
+                "parameters": [
+                    {
+                        "name": "to",
+                        "title": "To",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "subject",
+                        "title": "Subject",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "body",
+                        "title": "Body",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "html",
+                        "title": "Html",
+                        "type": "boolean",
+                        "default": false,
+                        "required": false
+                    },
+                    {
+                        "name": "attachments",
+                        "title": "Attachments",
+                        "type": "array or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "cc",
+                        "title": "Cc",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "bcc",
+                        "title": "Bcc",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "list_gmail_messages",
+                "description": "List recent Gmail messages matching a query.",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "title": "Query",
+                        "type": "string",
+                        "default": "",
+                        "required": false
+                    },
+                    {
+                        "name": "max_results",
+                        "title": "Max Results",
+                        "type": "integer",
+                        "default": 10,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "read_gmail_message",
+                "description": "Read a specific Gmail message by ID and return headers and a snippet of the body (no attachments).",
+                "parameters": [
+                    {
+                        "name": "message_id",
+                        "title": "Message Id",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "read_gmail_message_with_attachments",
+                "description": "Read a specific Gmail message by ID and return headers, body snippet, and attachment metadata.",
+                "parameters": [
+                    {
+                        "name": "message_id",
+                        "title": "Message Id",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "download_gmail_attachment",
+                "description": "Download a specific attachment from a Gmail message by message ID and attachment ID.",
+                "parameters": [
+                    {
+                        "name": "message_id",
+                        "title": "Message Id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "attachment_id",
+                        "title": "Attachment Id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "output_dir",
+                        "title": "Output Dir",
+                        "type": "string",
+                        "default": "attachments",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "search_gmail_messages",
+                "description": "Search Gmail messages with filters like sender, date, and attachment presence.",
+                "parameters": [
+                    {
+                        "name": "from_email",
+                        "title": "From Email",
+                        "type": "string",
+                        "default": "",
+                        "required": false
+                    },
+                    {
+                        "name": "after_date",
+                        "title": "After Date",
+                        "type": "string",
+                        "default": "",
+                        "required": false
+                    },
+                    {
+                        "name": "has_attachment",
+                        "title": "Has Attachment",
+                        "type": "boolean",
+                        "default": false,
+                        "required": false
+                    },
+                    {
+                        "name": "max_results",
+                        "title": "Max Results",
+                        "type": "integer",
+                        "default": 10,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "modify_gmail_labels",
+                "description": "Modify labels of a Gmail message by adding or removing specified labels.",
+                "parameters": [
+                    {
+                        "name": "message_id",
+                        "title": "Message Id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "labels_to_add",
+                        "title": "Labels To Add",
+                        "type": "array of string",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "labels_to_remove",
+                        "title": "Labels To Remove",
+                        "type": "array of string",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "delete_gmail_message",
+                "description": "Delete a specific Gmail message by ID.",
+                "parameters": [
+                    {
+                        "name": "message_id",
+                        "title": "Message Id",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "read_unread_gmail_messages",
+                "description": "List unread Gmail messages.",
+                "parameters": [
+                    {
+                        "name": "max_results",
+                        "title": "Max Results",
+                        "type": "integer",
+                        "default": 10,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "get_email_from_token",
+                "description": "Get the authenticated user's email address from the OAuth token.",
+                "parameters": []
+            },
+            {
+                "category": "Gmail",
+                "action": "mark_as_read",
+                "description": "Mark a specific Gmail message as read by ID.",
+                "parameters": [
+                    {
+                        "name": "message_id",
+                        "title": "Message Id",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "Gmail",
+                "action": "mark_as_unread",
+                "description": "Mark a specific Gmail message as unread by ID.",
+                "parameters": [
+                    {
+                        "name": "message_id",
+                        "title": "Message Id",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            }
+        ],
+        "Gcalendar": [
+            {
+                "category": "Gcalendar",
+                "action": "create_event",
+                "description": "Create a new event in Google Calendar.",
+                "parameters": [
+                    {
+                        "name": "title",
+                        "title": "Title",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "location",
+                        "title": "Location",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "description",
+                        "title": "Description",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "start_time_str",
+                        "title": "Start Time Str",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "duration",
+                        "title": "Duration",
+                        "type": "number",
+                        "default": 1.0,
+                        "required": false
+                    },
+                    {
+                        "name": "attendees",
+                        "title": "Attendees",
+                        "type": "array or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "time_zone",
+                        "title": "Time Zone",
+                        "type": "string",
+                        "default": "Asia/Kolkata",
+                        "required": false
+                    },
+                    {
+                        "name": "date",
+                        "title": "Date",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "time",
+                        "title": "Time",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "add_meet_link",
+                        "title": "Add Meet Link",
+                        "type": "boolean",
+                        "default": false,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gcalendar",
+                "action": "list_events",
+                "description": "List upcoming events from Google Calendar.",
+                "parameters": [
+                    {
+                        "name": "max_results",
+                        "title": "Max Results",
+                        "type": "integer",
+                        "default": 10,
+                        "required": false
+                    },
+                    {
+                        "name": "time_zone",
+                        "title": "Time Zone",
+                        "type": "string",
+                        "default": "Asia/Kolkata",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gcalendar",
+                "action": "update_event",
+                "description": "Update an existing event in Google Calendar.",
+                "parameters": [
+                    {
+                        "name": "event_id",
+                        "title": "Event Id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "title",
+                        "title": "Title",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "location",
+                        "title": "Location",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "description",
+                        "title": "Description",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "start_time_str",
+                        "title": "Start Time Str",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "duration",
+                        "title": "Duration",
+                        "type": "number or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "attendees",
+                        "title": "Attendees",
+                        "type": "array or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "time_zone",
+                        "title": "Time Zone",
+                        "type": "string",
+                        "default": "Asia/Kolkata",
+                        "required": false
+                    },
+                    {
+                        "name": "date",
+                        "title": "Date",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    },
+                    {
+                        "name": "time",
+                        "title": "Time",
+                        "type": "string or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Gcalendar",
+                "action": "delete_event",
+                "description": "Delete an event from Google Calendar by ID.",
+                "parameters": [
+                    {
+                        "name": "event_id",
+                        "title": "Event Id",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "Gcalendar",
+                "action": "get_free_busy",
+                "description": "Get free/busy information from Google Calendar within a specified time range.",
+                "parameters": [
+                    {
+                        "name": "time_min",
+                        "title": "Time Min",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "time_max",
+                        "title": "Time Max",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "time_zone",
+                        "title": "Time Zone",
+                        "type": "string",
+                        "default": "Asia/Kolkata",
+                        "required": false
+                    },
+                    {
+                        "name": "calendar_ids",
+                        "title": "Calendar Ids",
+                        "type": "array or null",
+                        "default": null,
+                        "required": false
+                    }
+                ]
+            }
+        ],
+        "Gsheets": [
+            {
+                "category": "Gsheets",
+                "action": "read_spreadsheet",
+                "description": "Read data from a Google Sheets spreadsheet given its ID and range.",
+                "parameters": [
+                    {
+                        "name": "spreadsheet_id",
+                        "title": "Spreadsheet Id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "range_name",
+                        "title": "Range Name",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "Gsheets",
+                "action": "write_spreadsheet",
+                "description": "Write data to a Google Sheets spreadsheet given its ID, range, and values.",
+                "parameters": [
+                    {
+                        "name": "spreadsheet_id",
+                        "title": "Spreadsheet Id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "range_name",
+                        "title": "Range Name",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "values",
+                        "title": "Values",
+                        "type": "array of array",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "Gsheets",
+                "action": "append_spreadsheet",
+                "description": "Append data to a Google Sheets spreadsheet given its ID, range, and values.",
+                "parameters": [
+                    {
+                        "name": "spreadsheet_id",
+                        "title": "Spreadsheet Id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "range_name",
+                        "title": "Range Name",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "values",
+                        "title": "Values",
+                        "type": "array of array",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "category": "Gsheets",
+                "action": "clear_spreadsheet",
+                "description": "Clear data from a Google Sheets spreadsheet given its ID and range.",
+                "parameters": [
+                    {
+                        "name": "spreadsheet_id",
+                        "title": "Spreadsheet Id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "range_name",
+                        "title": "Range Name",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            }
+        ]
+        ,
+        "Zoom": [
+            {
+                "category": "Zoom",
+                "action": "create_meeting",
+                "description": "Create a new Zoom meeting and get the join URL and password.",
+                "parameters": [
+                    {
+                        "name": "topic",
+                        "title": "Topic",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "start_time",
+                        "title": "Start Time",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "timezone",
+                        "title": "Timezone",
+                        "type": "string",
+                        "default": "UTC",
+                        "required": false
+                    },
+                    {
+                        "name": "duration",
+                        "title": "Duration (minutes)",
+                        "type": "number",
+                        "default": 30,
+                        "required": false
+                    },
+                    {
+                        "name": "agenda",
+                        "title": "Agenda",
+                        "type": "string",
+                        "default": "",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Zoom",
+                "action": "get_meetings",
+                "description": "Retrieve all active Zoom meetings.",
+                "parameters": []
+            },
+            {
+                "category": "Zoom",
+                "action": "update_meeting",
+                "description": "Update an existing Zoom meeting by ID.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "title": "Meeting ID",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "name": "topic",
+                        "title": "Topic",
+                        "type": "string",
+                        "required": false
+                    },
+                    {
+                        "name": "start_time",
+                        "title": "Start Time",
+                        "type": "string",
+                        "required": false
+                    },
+                    {
+                        "name": "duration",
+                        "title": "Duration (minutes)",
+                        "type": "number",
+                        "required": false
+                    },
+                    {
+                        "name": "timezone",
+                        "title": "Timezone",
+                        "type": "string",
+                        "required": false
+                    }
+                ]
+            },
+            {
+                "category": "Zoom",
+                "action": "delete_meeting",
+                "description": "Delete an existing Zoom meeting by ID.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "title": "Meeting ID",
+                        "type": "string",
+                        "required": true
+                    }
+                ]
+            }
+        ]
+,
+        "Tavily": [
+            {
+                "category": "Tavily",
+                "action": "web_search",
+                "description": "Search the live web for real-time company signals: funding rounds, hiring activity, growth news, LinkedIn and Crunchbase data. Use for lead enrichment before scoring.",
+                "endpoint": "https://mcp.jnanic.com/call_tool",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "type": "string",
+                        "title": "Search Query",
+                        "required": true
+                    },
+                    {
+                        "name": "search_depth",
+                        "type": "string",
+                        "title": "Search Depth",
+                        "default": "advanced",
+                        "required": false
+                    },
+                    {
+                        "name": "max_results",
+                        "type": "integer",
+                        "title": "Max Results",
+                        "default": 5,
+                        "required": false
+                    }
+                ],
+                "mcp_server_params": {
+                    "transport": "stdio"
+                }
+            }
+        ]
+}
+
+

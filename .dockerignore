@@ -1,0 +1,20 @@
+# Root level .dockerignore
+.git
+.gitignore
+*.md
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode
+.idea
+*.zip
+*.tar.gz
+node_modules
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+htmlcov
+

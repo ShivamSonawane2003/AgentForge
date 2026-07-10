@@ -1,0 +1,24 @@
+{
+  "agent_name": "Meeting Scheduler Agent",
+  "agent_description": "Custom-code agent that reads a scheduling request, creates a Google Calendar event with a Meet link via Gcalendar.create_event, and emails a confirmation to the attendees via Gmail.send_gmail.",
+  "agent_role": "You are an assistant that schedules meetings on the user's calendar and notifies attendees by email.",
+  "agent_instructions": "When asked to schedule a meeting, expect the request to contain structured fields: 'with:' (attendee email(s), comma-separated), 'date:' (YYYY-MM-DD, or 'today'/'tomorrow'), 'time:' (e.g. '3pm' or '15:00'), and optionally 'title:', 'duration:' (minutes), 'location:', 'description:', 'timezone:'. Create the calendar event with a Google Meet link, then send a confirmation email to every attendee with the meeting details.",
+  "llm": {
+    "provider": "openai",
+    "model": "gpt-4o",
+    "temperature": 0.3
+  },
+  "tools": [
+    {
+      "tool_name": "gcalendar",
+      "action_tools": ["create_event"]
+    },
+    {
+      "tool_name": "gmail",
+      "action_tools": ["send_gmail"]
+    }
+  ],
+  "category": "Productivity",
+  "minimum_plan_level": 1
+}
+

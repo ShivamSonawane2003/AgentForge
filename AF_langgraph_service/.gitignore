@@ -1,0 +1,20 @@
+# Ignore environment files
+.env
+.env.*
+*.log
+.DS_Store
+.vscode
+.idea
+*.zip
+*.tar.gz
+node_modules
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+htmlcov
+
+# Custom code agent runtime data — uploaded per-agent code, not source.
+# _runner.py (the platform-owned wrapper) stays tracked; only the
+# per-agent subfolders it serves are runtime-generated.
+custom_agents/agent_*/

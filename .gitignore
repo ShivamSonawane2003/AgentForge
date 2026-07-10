@@ -1,0 +1,26 @@
+# Ignore a specific folder at the repo root only
+/bb_frontend/
+/bb_service/
+/bb_langgraph_service/
+/bb_langgraph_service/
+!bb_langgraph_service/
+!bb_langgraph_service/requirements.txt
+!bb_langgraph_service/Dockerfile
+/bb_mcp_service/
+
+# Ignore environment files
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vscode
+.idea
+*.zip
+*.tar.gz
+node_modules
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+htmlcov

@@ -1,0 +1,20 @@
+{
+  "agent_name": "Gmail Tool Test Agent",
+  "agent_description": "Custom-code agent that sends a Gmail email via tools.call() to prove platform tool access works from uploaded code.",
+  "agent_role": "You are an assistant that can send emails on the user's behalf.",
+  "agent_instructions": "You are an assistant that can send emails on the user's behalf. When asked to send an email, use the Gmail tool with the recipient, subject, and body provided.",
+  "llm": {
+    "provider": "openai",
+    "model": "gpt-4o",
+    "temperature": 0.3
+  },
+  "tools": [
+    {
+      "tool_name": "gmail",
+      "action_tools": ["send_gmail"]
+    }
+  ],
+  "category": "Productivity",
+  "minimum_plan_level": 1
+}
+

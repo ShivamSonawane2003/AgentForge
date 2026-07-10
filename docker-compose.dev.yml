@@ -1,0 +1,79 @@
+# docker-compose.dev.yml
+# Development overrides with hot-reloading and debug mode
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+version: '3.8'
+
+services:
+  # ===========================================
+  # Bot Builder Service - Development Mode future
+  # ===========================================
+  bot-builder-service:
+    build:
+      context: ./AF_service
+      dockerfile: Dockerfile
+    environment:
+      - FLASK_DEBUG=True
+      - FLASK_ENV=development
+    volumes:
+      # Mount source code for hot-reloading
+      - ./AF_service:/app
+      - /app/__pycache__
+    command: ["python", "run.py"]
+
+  # ===========================================
+  # LangGraph Service - Development Mode
+  # ===========================================
+  langgraph-service:
+    volumes:
+      - ./AF_langgraph_service:/app
+      - /app/__pycache__
+    command: ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8003", "--reload"]
+
+  # ===========================================
+  # MCP Service - Development Mode
+  # ===========================================
+  mcp-service:
+    volumes:
+      - ./AF_mcp_service:/app
+      - /app/__pycache__
+    command: ["uvicorn", "mcp_routes:app", "--host", "0.0.0.0", "--port", "5006", "--reload"]
+
+  # ===========================================
+  # Frontend - Development Mode with Vite Dev Server
+  # ===========================================
+  frontend:
+    build:
+      context: ./AF_frontend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./AF_frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+
+
+  monorepo-bridge:
+    build:
+      context: ./monorepo
+      dockerfile: Dockerfile
+    container_name: bba-monorepo
+    volumes:
+      - ./monorepo/logs:/app/logs
+    ports:
+      - "5001:5001"
+    environment:
+      - AF_SERVICE_URL=http://bot-builder-service:5000
+      - LANGGRAPH_SERVICE_URL=http://langgraph-service:8003
+      - MCP_SERVICE_URL=http://mcp-service:5006
+      - PARTNER_BASE_URL=http://31.97.224.212:3060
+      - MONOREPO_PUBLIC_URL=https://6c36-2401-4900-1c7e-5143-19f3-7f8-f2a3-304a.ngrok-free.app # ← FIX THIS
+      - MONOREPO_SECRET_KEY=Stupid+84
+      - DATABASE_URL=postgresql+psycopg2://postgres:postgres123@postgres:5432/db_botbuilder
+    networks:
+      - bba-network
+    depends_on:
+      - bot-builder-service
+      - langgraph-service
+
