@@ -69,8 +69,8 @@ services:
       - MCP_SERVICE_URL=http://mcp-service:5006
       - PARTNER_BASE_URL=http://31.97.224.212:3060
       - MONOREPO_PUBLIC_URL=https://6c36-2401-4900-1c7e-5143-19f3-7f8-f2a3-304a.ngrok-free.app # ← FIX THIS
-      - MONOREPO_SECRET_KEY=Stupid+84
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres123@postgres:5432/db_botbuilder
+      - MONOREPO_SECRET_KEY=${MONOREPO_SECRET_KEY}
+      - DATABASE_URL=${DATABASE_URL}
     networks:
       - bba-network
     depends_on:
